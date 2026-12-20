@@ -1,0 +1,12 @@
+{
+  "description": "仅在主会话结束后，对照该会话已完成轮次里保存的原音，清理声笺自己的相同副本。",
+  "hooks": {
+    "SessionEnd": [{
+      "hooks": [{
+        "type": "command",
+        "command": "python3 -I -B \"${PLUGIN_ROOT}/cleanup.py\"",
+        "timeout": 3
+      }]
+    }]
+  }
+}

@@ -1,0 +1,10 @@
+{
+  "name": "voice-local",
+  "interface": {"displayName": "本机 · 声笺"},
+  "plugins": [{
+    "name": "voice-notes",
+    "source": {"source":"local","path":"./plugins/voice-notes"},
+    "policy": {"installation":"AVAILABLE","authentication":"ON_INSTALL"},
+    "category": "Productivity"
+  }]
+}

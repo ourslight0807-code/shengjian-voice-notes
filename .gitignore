@@ -1,0 +1,27 @@
+# Voice data and diagnostic artifacts must never become project history.
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.ruff_cache/
+.venv/
+node_modules/
+*.log
+*.zip
+*.tmp
+*.wav
+*.ogg
+*.opus
+*.mp3
+*.m4a
+*.pcm
+*.webm
+!/tests/sample.webm
+!/tests/another.webm
+*.jsonl
+*.sqlite*
+.env*
+.auth*
+**/auth.json
+voiceprint*.bin
+**/语音提示/
+**/test-results/

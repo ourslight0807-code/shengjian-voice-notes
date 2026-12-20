@@ -1,0 +1,4 @@
+interface:
+  display_name: "维护声笺"
+  short_description: "从空白对话排查本机语音插件的多轮录音、音质、附件和升级问题"
+  default_prompt: "请用 $maintain-voice-notes 维护这台电脑的声笺语音插件，先自检并跑快速测试。"

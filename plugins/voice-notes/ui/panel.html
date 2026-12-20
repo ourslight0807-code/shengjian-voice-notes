@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-place="__PLACE__">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link rel="icon" href="__ICON__">
+  <title>声笺</title>
+  <style>/* STYLE */</style>
+</head>
+<body>
+<svg style="display:none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+ <symbol id="arrow" viewBox="0 0 24 24"><path d="M6 18 18 6M7 6h11v11"/></symbol>
+ <symbol id="mic" viewBox="0 0 24 24"><rect x="8.5" y="2.5" width="7" height="12" rx="3.5"/><path d="M5 10.5v1a7 7 0 0 0 14 0v-1M12 18.5v3M9 21.5h6"/></symbol>
+ <symbol id="stop" viewBox="0 0 24 24"><rect x="5" y="5" width="14" height="14" rx="3" fill="currentColor" stroke="none"/></symbol>
+ <symbol id="folder" viewBox="0 0 24 24"><path d="M3 7V5.5A1.5 1.5 0 0 1 4.5 4h5l2.5 3h7.5A1.5 1.5 0 0 1 21 8.5v10a1.5 1.5 0 0 1-1.5 1.5h-15A1.5 1.5 0 0 1 3 18.5zM3 10h18"/></symbol>
+ <symbol id="chevron" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></symbol>
+ <symbol id="play" viewBox="0 0 24 24"><path d="M7 5.8q0-2 1.8-1l11 6.2q1.6 1 0 2l-11 6.2Q7 20 7 18z" fill="currentColor" stroke="none"/></symbol>
+ <symbol id="minus" viewBox="0 0 24 24"><path d="m6 6 12 12M18 6 6 18"/></symbol>
+ <symbol id="check" viewBox="0 0 24 24"><path d="m4 12 5 5L20 6"/></symbol>
+ <symbol id="bin" viewBox="0 0 24 24"><path d="M3 6h18M6 6l1 15h10l1-15M9 6V3h6v3M10 10v7M14 10v7"/></symbol>
+ <symbol id="pin" viewBox="0 0 24 24"><path d="M6 4a1 1 0 0 1 1-1h10a1 1 0 0 1 1 1v17l-6-4-6 4z"/></symbol>
+ <symbol id="plus" viewBox="0 0 24 24"><path d="M5 12h14M12 5v14"/></symbol>
+ <symbol id="sliders" viewBox="0 0 24 24"><path d="M3 7h5m4 0h9M3 17h9m4 0h5"/><circle cx="10" cy="7" r="2.5"/><circle cx="14" cy="17" r="2.5"/></symbol>
+ <symbol id="msg" viewBox="0 0 24 24"><path d="M20 15a3 3 0 0 1-3 3H9l-5 3V6a3 3 0 0 1 3-3h10a3 3 0 0 1 3 3zM8 8h8M8 12h5"/></symbol>
+ <symbol id="voice" viewBox="0 0 24 24"><path d="M3 10v4m4.5-9v14M12 2v20m4.5-15v10m4.5-7v4" stroke-width="2.4"/></symbol>
+</svg>
+<main>
+ <header>
+  <h1><svg><use href="#voice"/></svg>声笺</h1>
+  <button type="button" id="showFiles" class="minor" aria-controls="files" aria-expanded="false"><svg><use href="#folder"/></svg>本机录音<span id="fileCount"></span></button>
+ </header>
+ <div id="intro" hidden>
+  <h2>用声音开始新对话</h2>
+  <p>多段录音，一条草稿。按回车才会发送。</p>
+ </div>
+ <section id="deck" aria-label="录音机">
+   <button id="record" type="button" aria-label="开始录音" title="点按开始录音" disabled><svg><use id="glyph" href="#mic"/></svg></button>
+   <div class="monitor">
+    <div class="line"><span id="phase">正在连接</span><time id="clock">00:00</time></div>
+    <canvas id="meter" aria-hidden="true"></canvas>
+   </div>
+ </section>
+ <div id="step">
+  <p id="hint" class="sub" role="status">正在连接本机录音服务…</p>
+  <button id="stage" class="minor" type="button" hidden>放入草稿</button>
+ </div>
+ <section id="notice" role="alert" hidden><span></span><div id="actions"></div></section>
+ <section id="queue" hidden aria-label="本条消息">
+  <div class="line caption"><h2>本条消息</h2><span class="sub" id="total"></span></div>
+  <div id="clips"></div>
+  <p class="sub" id="savings"></p>
+  <div class="ready" id="ready" hidden><svg><use href="#check"/></svg><span id="readyText">已放入草稿</span><span class="enter">在输入框按 <kbd>↵</kbd> 发送</span></div>
+ </section>
+ <details id="words">
+  <summary><svg><use href="#msg"/></svg>默认提示词<small>每条消息一次</small><svg class="arr"><use href="#chevron"/></svg></summary>
+  <p id="prompt" class="quote"></p>
+  <button type="button" class="minor" id="reinsert" hidden>重新填入提示词</button>
+ </details>
+ <details id="options">
+  <summary><svg><use href="#sliders"/></svg>声音与清理<small id="mode">人声优先</small><svg class="arr"><use href="#chevron"/></svg></summary>
+  <div class="pad">
+   <button id="fullRecording" type="button" role="switch" aria-checked="false" aria-describedby="fullHelp" disabled>完整录音<span aria-hidden="true"></span></button>
+   <p id="fullHelp">仅本面板。开启后保留停顿和旁人声音，暂停降噪和声纹筛选，可能多占上下文。关闭后恢复人声处理。</p>
+   <p>每段最多 15 分钟。两种模式都只编码一次，音频用量按保留时长估算。</p>
+   <h3>只留我的声音</h3>
+   <p id="speakerHelp"></p><div id="speakerButtons" class="actions"></div>
+   <h3>会话结束后清理</h3>
+   <p>在 Codex 中审阅并信任声笺的 SessionEnd 钩子后，只有已成功处理且对话中留有相同原音的文件才会自动删除。可在本机录音里单独保留。</p>
+   <p>发送后的声音由 Codex 处理。清理本机文件不会删除聊天记录。</p>
+  </div>
+ </details>
+ <section id="files" aria-labelledby="filesTitle" hidden>
+  <div class="line caption"><h2 id="filesTitle">本机录音</h2><button type="button" class="icon" id="closeFiles" aria-label="收起本机录音"><svg><use href="#minus"/></svg></button></div>
+  <p class="sub" id="storage"></p>
+  <button type="button" id="openFolder" class="minor"><svg><use href="#folder"/></svg>打开文件夹</button>
+  <button type="button" id="openStart" class="minor" hidden>打开首条录音文件夹</button>
+  <p id="path" class="path"></p>
+  <div id="local"></div>
+  <p class="sub" id="libraryNote">仅列出当前对话的文件。移出草稿不会删除原音。</p>
+ </section>
+ <div id="confirm" role="alertdialog" aria-modal="true" aria-labelledby="question" aria-describedby="detail" hidden>
+  <div class="card"><h2 id="question"></h2><p class="sub" id="detail"></p><div class="actions"><button class="minor" id="cancel" type="button">取消</button><button class="minor" id="yes" type="button">确定</button></div></div>
+ </div>
+</main>
+<script>/* APPLICATION */</script>
+</body>
+</html>

@@ -1,0 +1,22 @@
+声笺可选说话人筛选
+
+本地推理，需本人主动录入。参考录音仅在内存中处理，保留一个 192 维声纹向量，写入 voiceprint-v1.bin（820 字节）。
+声纹属于敏感数据。文件仅限当前系统账户读写，未加密。请使用「清除声纹」删除，或卸载整个说话人组件。
+这项功能会在麦克风采集后、本地写入录音前筛选说话片段。声音相似、距离变化、环境噪声、轻声、短句以及多人同时说话都可能误判。
+不用于身份认证。建议在固定位置独自自然说话 10 至 15 秒，不要播放别人的录音或让其他人插话。
+
+模型
+3D-Speaker CAM++，中英双语，Apache-2.0
+https://www.modelscope.cn/models/iic/speech_campplus_sv_zh_en_16k-common_advanced
+https://github.com/modelscope/3D-Speaker
+https://github.com/k2-fsa/sherpa-onnx/releases/tag/speaker-recongition-models
+
+运行库
+sherpa-onnx-core 2.0.4，Apache-2.0
+https://pypi.org/project/sherpa-onnx-core/2.0.4/
+https://github.com/k2-fsa/sherpa-onnx
+ONNX Runtime，Microsoft，MIT
+https://github.com/microsoft/onnxruntime
+
+插件分发包不含模型、依赖库或示例音频。安装时从 GitHub 和 PyPI 下载两个文件，共约 40.1 MB。
+所有下载和运行文件均须通过 SHA-256 校验。录音、录入和筛选离线完成。

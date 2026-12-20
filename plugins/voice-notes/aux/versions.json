@@ -1,0 +1,52 @@
+{
+  "sources": {
+    "cp310": [
+      "https://files.pythonhosted.org/packages/5a/8a/8fc9903935f7f81c0a70e5b44a360337089e52dc29d056f4f7875584aa91/sherpa_onnx-2.0.4-cp310-cp310-manylinux2014_x86_64.manylinux_2_17_x86_64.whl",
+      "d0616a24687c14d0e0edeb8345f16744065b6f5aa5cd5ddbb6c09ccf19e51177",
+      5154475
+    ],
+    "cp311": [
+      "https://files.pythonhosted.org/packages/37/b6/b22d8b0b457a78ba7c9153c02a4bbee000b7d719b128e0e8836fbaddef81/sherpa_onnx-2.0.4-cp311-cp311-manylinux2014_x86_64.manylinux_2_17_x86_64.whl",
+      "7f7c2a8ba13506d3a0ac149939b5da541857c165d5df0c501db80d997df96a0f",
+      5154364
+    ],
+    "cp312": [
+      "https://files.pythonhosted.org/packages/43/73/eb35466015d61ef29a1e6f5c10fdc7ebf151108101e58e9082a5243d8f2c/sherpa_onnx-2.0.4-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.whl",
+      "7b36dccf08068325026bd5424213c531620a2439b0e3486d8846e21a024d7210",
+      5154874
+    ],
+    "cp313": [
+      "https://files.pythonhosted.org/packages/6a/ca/f4ddeaa7ac802ff2097fa5535149ece68765334f6dc707d8e6373fe7a36e/sherpa_onnx-2.0.4-cp313-cp313-manylinux2014_x86_64.manylinux_2_17_x86_64.whl",
+      "95bdde099e4dceb73d8579ee4a3840d0493522434345b80408f12cd1e2137079",
+      5155286
+    ],
+    "cp314": [
+      "https://files.pythonhosted.org/packages/d1/44/58b27ae47779c51bc4a4b530f8cfa4971dced655ebd5457fb15d9ec00df7/sherpa_onnx-2.0.4-cp314-cp314-manylinux2014_x86_64.manylinux_2_17_x86_64.whl",
+      "2995513aec4686ff2f47b50550a08455120543bf7093abdf69c0dc2aa13da901",
+      5160487
+    ],
+    "cp315": [
+      "https://files.pythonhosted.org/packages/bd/ff/b7ad27526c2172b0a062fa463443c6e9f756de45ac2f10486863a223e44c/sherpa_onnx-2.0.4-cp315-cp315-manylinux2014_x86_64.manylinux_2_17_x86_64.whl",
+      "2db83d51ffa329c96d5d8bfafcb75b8a09ad6867dc106f33c43198b2a9460d0b",
+      5160473
+    ],
+    "core": [
+      "https://files.pythonhosted.org/packages/eb/49/72fc824414b42d3f0729f9b6ed7f43c1c506b085b0f927f6217ebcbe6c02/sherpa_onnx_core-2.0.4-py3-none-manylinux2014_x86_64.whl",
+      "085a997fd0d12f1b0dcc98c72dfeed8127be31d88399fb28122c524cb4585698",
+      11797675
+    ],
+    "model": [
+      "https://github.com/k2-fsa/sherpa-onnx/releases/download/asr-models/sherpa-onnx-sense-voice-zh-en-ja-ko-yue-int8-2024-07-17.tar.bz2",
+      "7d1efa2138a65b0b488df37f8b89e3d91a60676e416f515b952358d83dfd347e",
+      163002883
+    ]
+  },
+  "digests": {
+    "cp310": "008da19dc867c0c2097c7132ca665caafe0cfd08a82be2cfebf5e471474cbd98",
+    "cp311": "ebc3201c751041c850abd7567c22b2ffbbcf7ad68faf086a097bdd59201488bd",
+    "cp312": "48da82a1e2ee90d53c2b9d7e9815cb3e13259f2859f448cea6e169de70f18319",
+    "cp313": "4c607cddde92cc8b8f6ee1ff08c3ba60cafaed55fc585ec74e32cb34996d129d",
+    "cp314": "d8f368b358036c72ca721ffd4db2ce749d838c8cdb56e332be51e8c37dfd0aaa",
+    "cp315": "5927eba7126d2652501d0618ad8175d19d938455919021be663a716262b66de9"
+  }
+}

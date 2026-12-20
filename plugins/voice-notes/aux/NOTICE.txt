@@ -1,0 +1,28 @@
+可选转写组件
+
+语音识别模型
+SenseVoiceSmall，由阿里巴巴集团通义实验室 FunAudioLLM 发布
+https://github.com/FunAudioLLM/SenseVoice
+https://www.modelscope.cn/models/iic/SenseVoiceSmall
+
+量化转换
+k2-fsa / sherpa-onnx
+sherpa-onnx-sense-voice-zh-en-ja-ko-yue-int8-2024-07-17
+https://k2-fsa.github.io/sherpa/onnx/sense-voice/pretrained.html
+
+模型遵循 FunASR Model Open Source License Agreement 1.1
+https://github.com/modelscope/FunASR/blob/main/MODEL_LICENSE
+
+运行库
+sherpa-onnx 和 sherpa-onnx-core 2.0.4，Apache-2.0
+https://github.com/k2-fsa/sherpa-onnx
+https://pypi.org/project/sherpa-onnx/2.0.4/
+https://pypi.org/project/sherpa-onnx-core/2.0.4/
+
+依赖库
+ONNX Runtime，Microsoft，MIT
+https://github.com/microsoft/onnxruntime
+alsa-lib，ALSA Project，LGPL-2.1-or-later
+https://github.com/alsa-project/alsa-lib
+
+插件分发包不含模型权重、运行库、示例音频。选择安装后才从 GitHub 和 PyPI 获取。

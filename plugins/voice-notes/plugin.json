@@ -1,0 +1,25 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "voice-notes",
+  "version": "1.7.1",
+  "description": "本机语音提示，可切换完整录音。多段原声，一条提示词。",
+  "author": {"name":"声笺"},
+  "license": "MIT",
+  "keywords": ["voice", "recorder", "audio", "麦克风", "语音提示"],
+  "extensions": {
+    "com.openai": {
+      "requires_local_executor": true,
+      "hooks": "./hooks/hooks.json",
+      "interface": {
+        "displayName": "声笺 · 语音提示",
+        "shortDescription": "多段语音合成一条提示。",
+        "longDescription": "安装配套的本机启动器后，新对话和后续每轮都能点绿色麦克风录音。再点停止，录音自动加入当前草稿。右键可切换完整录音、试听、找回录音或设置本人声纹筛选。",
+        "developerName": "声笺",
+        "category": "Productivity",
+        "brandColor": "#007D67",
+        "composerIcon": "./assets/icon.png",
+        "logo": "./assets/icon.png"
+      }
+    }
+  }
+}
